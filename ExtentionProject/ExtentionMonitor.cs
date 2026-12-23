@@ -26,7 +26,7 @@ namespace ExtentionProject
                 {
                     if (d.DesiredAccesses == "0x00000080" && ManifestPaths.Add(d.FileName))
                     {
-                        CheckVpnExtention(d);
+                        CheckVpnExtention(d.FileName);
                     }
                     else if (d.DesiredAccesses == "0x00010080")
                     {
@@ -37,12 +37,12 @@ namespace ExtentionProject
                 }
             }
         }
-        private static void CheckVpnExtention(FileIOTraceData d)
+        private static void CheckVpnExtention(string path)
         {
             int score = 0;
             try
             {
-                string text = File.ReadAllText(d.FileName);
+                string text = File.ReadAllText(path);
                 JObject obj = JObject.Parse(text);
 
                 if (obj.TryGetValue("permissions", StringComparison.OrdinalIgnoreCase, out JToken qiymat) && qiymat is JArray ruxsatlar)
@@ -61,7 +61,7 @@ namespace ExtentionProject
                     }
                 }
 
-                string extensionDir = Path.GetDirectoryName(Path.GetDirectoryName(d.FileName));
+                string extensionDir = Path.GetDirectoryName(Path.GetDirectoryName(path));
 
                 if (score > 0 && score <= 3)
                 {
